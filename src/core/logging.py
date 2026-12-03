@@ -12,13 +12,16 @@
 
 from __future__ import annotations
 
+from collections.abc import MutableMapping
 from typing import Any
 
 _LOUD = frozenset({"warning", "error", "critical", "exception"})
 _MAX = 500
 
 
-def railway_message(_logger: Any, method: str, event_dict: dict[str, Any]) -> dict[str, Any]:
+def railway_message(
+    _logger: Any, method: str, event_dict: MutableMapping[str, Any],
+) -> MutableMapping[str, Any]:
     event = str(event_dict.pop("event", ""))
     level = str(event_dict.get("level") or method).lower()
     err = event_dict.get("error")
