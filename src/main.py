@@ -18,12 +18,14 @@ from .api.jwks import router as jwks_router
 from .api.mfa import router as mfa_router
 from .api.staff import router as staff_router
 from .core.config import settings
+from .core.logging import railway_message
 from .core.redis import close_redis, get_redis
 
 structlog.configure(
     processors=[
         structlog.processors.TimeStamper(fmt="iso"),
         structlog.stdlib.add_log_level,
+        *([railway_message] if settings.log_format == "json" else []),
         structlog.processors.JSONRenderer() if settings.log_format == "json"
         else structlog.dev.ConsoleRenderer(),
     ],
