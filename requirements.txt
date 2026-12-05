@@ -1,6 +1,6 @@
 # Web framework
 fastapi==0.165.0
-uvicorn[standard]==0.54.0
+uvicorn[standard]==0.55.0
 python-multipart==0.0.34
 
 # Database — Supabase REST API (no direct TCP connection needed)
@@ -10,26 +10,26 @@ psycopg2-binary==2.9.13
 sqlalchemy[asyncio]==2.1.9
 
 # Redis
-redis[hiredis]==8.1.0
+redis[hiredis]==8.2.0
 
 # Security
 argon2-cffi==25.1.0
 PyJWT==2.15.1  # replaces python-jose (unmaintained; PYSEC-2026-4298, pulls vulnerable ecdsa)
 cryptography==50.0.2
-pyotp==2.12.0
+pyotp==2.12.3
 qrcode[pil]==8.2
 
 # Email
-resend==2.54.0
+resend==2.56.2
 jinja2==3.1.6
 
 # Validation
-pydantic==2.14.3
+pydantic==2.14.4
 pydantic-settings==2.16.3
 email-validator==2.4.0
 
 # HTTP client
-httpx==0.28.1
+httpx==0.29.0
 
 # Observability
 structlog==26.1.0
